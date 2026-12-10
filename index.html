@@ -143,6 +143,7 @@ Error generating stack: `+e.message+`
 .splash-pick .splash-btn2{background:#fff;color:#15803D;border:3px solid #15803D}
 .splash-staff{display:block;text-align:center;padding:12px;font-size:1.05rem;font-weight:600;color:#15803D}
 .seg-on,.seg-on span,.metal-chip.metal-on{color:#fff!important}
+html[data-role=villager] .sample-banner button{display:none!important}
 #vx{display:grid;gap:14px;margin:14px 0}
 .vx-top{display:flex;align-items:center;gap:14px;background:#fff;border-radius:20px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
 .vx-face{width:108px;height:108px;flex:none}
@@ -163,12 +164,17 @@ Error generating stack: `+e.message+`
 </style>
 <script>
 (function(){
-  var TXT={green:'น้ำวันนี้ใช้ได้ อาบน้ำ ซักผ้า ล้างจานได้ แต่ห้ามดื่ม ห้ามทำอาหาร',amber:'น้ำใช้ได้ แต่ต้องระวัง ใกล้เปลี่ยนไส้กรองแล้ว ห้ามดื่ม ห้ามทำอาหาร ถามผู้ดูแลจุดน้ำ',red:'วันนี้งดใช้น้ำนี้ทุกอย่าง ห้ามอาบ ห้ามดื่ม ถามผู้ดูแลจุดน้ำก่อน'};
-  var FILE={green:'audio/green.mp3',amber:'audio/yellow.mp3',red:'audio/red.mp3'};
-  var C={green:'#16a34a',amber:'#f59e0b',red:'#dc2626'};
+  var TXT={green:'น้ำวันนี้ใช้ได้ อาบน้ำ ซักผ้า ล้างจานได้ แต่ห้ามดื่ม ห้ามทำอาหาร',amber:'น้ำใช้ได้ แต่ต้องระวัง ห้ามดื่ม ห้ามทำอาหาร ถามผู้ดูแลจุดน้ำ',red:'วันนี้งดใช้น้ำนี้ทุกอย่าง ห้ามอาบ ห้ามดื่ม ถามผู้ดูแลจุดน้ำก่อน',wait:'จุดน้ำนี้ยังไม่พร้อม ยังไม่ได้ใส่ไส้กรอง งดใช้ก่อน ถามผู้ดูแลจุดน้ำ'};
+  var TXE={green:'The water is OK for bathing, laundry and washing dishes. Do not drink it or cook with it.',amber:'The water is usable but take care. Do not drink it or cook with it. Ask the caretaker.',red:'Do not use this water for anything today. Ask the caretaker first.',wait:'This water point is not ready yet. Do not use it. Ask the caretaker.'};
+  var L={th:{say:'กดฟัง',ok:'✓ ทำได้',no:'✕ ห้ามทำ',all:'✕ งดใช้ทุกอย่าง',wait:'✕ ยังไม่พร้อม งดใช้ก่อน',bath:'อาบน้ำ',clothes:'ซักผ้า',dish:'ล้างจาน',drink:'ดื่ม',cook:'ทำอาหาร',nodrink:'ห้ามดื่ม',nocook:'ห้ามทำอาหาร',aria:'ฟังเสียงสถานะน้ำ'},en:{say:'Listen',ok:'✓ OK to do',no:'✕ Do not',all:'✕ Do not use at all',wait:'✕ Not ready, do not use',bath:'Bathe',clothes:'Laundry',dish:'Dishes',drink:'Drink',cook:'Cook',nodrink:'No drinking',nocook:'No cooking',aria:'Listen to the water status'}};
+  function lang(){return document.documentElement.lang==='en'?'en':'th';}
+  var HAS={};try{Object.keys(FILE0()).forEach(function(k){var f=FILE0()[k];fetch(f,{method:'HEAD',cache:'no-store'}).then(function(r){HAS[k]=r.ok&&!/text\/html/.test(r.headers.get('content-type')||'');}).catch(function(){HAS[k]=false;});});}catch(e){}
+  function FILE0(){return {green:'audio/green.mp3',amber:'audio/yellow.mp3',red:'audio/red.mp3'};}var FILE=FILE0();
+  var C={green:'#16a34a',amber:'#f59e0b',red:'#dc2626',wait:'#64748b'};
   function face(l){var c=C[l],f;
     if(l==='green')f='<circle cx="40" cy="58" r="4.5" fill="#fff"/><circle cx="60" cy="58" r="4.5" fill="#fff"/><path d="M37 70q13 12 26 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>';
     else if(l==='amber')f='<path d="M34 50l11 4M66 50l-11 4" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="41" cy="61" r="4.5" fill="#fff"/><circle cx="59" cy="61" r="4.5" fill="#fff"/><path d="M38 77q12-7 24 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M75 38c-3 5-5 8-5 10a5 5 0 0 0 10 0c0-2-2-5-5-10z" fill="#7dd3fc"/>';
+    else if(l==='wait')f='<circle cx="41" cy="60" r="4.5" fill="#fff"/><circle cx="59" cy="60" r="4.5" fill="#fff"/><path d="M38 76h24" stroke="#fff" stroke-width="5" stroke-linecap="round"/>';
     else f='<path d="M36 54l10 10M46 54L36 64M54 54l10 10M64 54L54 64" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M38 80q12-9 24 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>';
     return '<svg class="vx-face" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6C36 26 22 40 22 58a28 28 0 0 0 56 0C78 40 64 26 50 6z" fill="'+c+'"/>'+f+'</svg>';}
   var I={
@@ -179,24 +185,25 @@ Error generating stack: `+e.message+`
     cook:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M12 26h40v16a10 10 0 0 1-10 10H22a10 10 0 0 1-10-10z" fill="currentColor" fill-opacity=".15"/><path d="M6 26h52M26 20h12M24 8q-3 4 0 8M32 6q-3 5 0 9M40 8q-3 4 0 8"/></svg>',
     spk:'<svg viewBox="0 0 48 48" fill="currentColor"><path d="M6 18h8l11-9v30l-11-9H6z"/><path d="M31 16a11 11 0 0 1 0 16M36 11a18 18 0 0 1 0 26" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/></svg>'};
   function tile(k,label,ok){return '<div class="vx-i '+(ok?'vx-ok':'vx-no')+'"><div class="pic">'+I[k]+'</div><span class="vx-badge" aria-hidden="true">'+(ok?'✓':'✕')+'</span><span>'+label+'</span></div>';}
-  function build(l){var red=l==='red';
-    var top='<div class="vx-top">'+face(l)+'<button type="button" class="vx-say" aria-label="ฟังเสียงสถานะน้ำ">'+I.spk+'<span>กดฟัง</span></button></div>';
-    var rows=red?'<div class="vx-row"><h3>✕ งดใช้ทุกอย่าง</h3><div class="vx-icons">'+tile('bath','อาบน้ำ',0)+tile('clothes','ซักผ้า',0)+tile('dish','ล้างจาน',0)+tile('drink','ดื่ม',0)+tile('cook','ทำอาหาร',0)+'</div></div>'
-      :'<div class="vx-row"><h3>✓ ทำได้</h3><div class="vx-icons">'+tile('bath','อาบน้ำ',1)+tile('clothes','ซักผ้า',1)+tile('dish','ล้างจาน',1)+'</div></div><div class="vx-row"><h3>✕ ห้ามทำ</h3><div class="vx-icons">'+tile('drink','ห้ามดื่ม',0)+tile('cook','ห้ามทำอาหาร',0)+'</div></div>';
+  function build(l){var red=l==='red'||l==='wait',T=L[lang()];
+    var top='<div class="vx-top">'+face(l)+'<button type="button" class="vx-say" aria-label="'+T.aria+'">'+I.spk+'<span>'+T.say+'</span></button></div>';
+    var rows=red?'<div class="vx-row"><h3>'+(l==='wait'?T.wait:T.all)+'</h3><div class="vx-icons">'+tile('bath',T.bath,0)+tile('clothes',T.clothes,0)+tile('dish',T.dish,0)+tile('drink',T.drink,0)+tile('cook',T.cook,0)+'</div></div>'
+      :'<div class="vx-row"><h3>'+T.ok+'</h3><div class="vx-icons">'+tile('bath',T.bath,1)+tile('clothes',T.clothes,1)+tile('dish',T.dish,1)+'</div></div><div class="vx-row"><h3>'+T.no+'</h3><div class="vx-icons">'+tile('drink',T.nodrink,0)+tile('cook',T.nocook,0)+'</div></div>';
     return top+rows;}
   var audio=null;
   function say(l,btn){try{if(audio){audio.pause();audio=null;}speechSynthesis&&speechSynthesis.cancel();}catch(e){}
     btn.classList.add('on');var done=function(){btn.classList.remove('on');};
-    function tts(){try{var u=new SpeechSynthesisUtterance(TXT[l]);u.lang='th-TH';u.rate=.9;u.onend=done;u.onerror=done;speechSynthesis.speak(u);}catch(e){done();}}
+    function tts(){try{var en=lang()==='en',u=new SpeechSynthesisUtterance((en?TXE:TXT)[l]),lc=en?'en':'th',v=(speechSynthesis.getVoices()||[]).filter(function(x){return (x.lang||'').toLowerCase().indexOf(lc)===0;})[0];u.lang=en?'en-US':'th-TH';if(v)u.voice=v;u.rate=.9;u.onend=done;u.onerror=done;speechSynthesis.speak(u);setTimeout(function(){if(!speechSynthesis.speaking)done();},1500);}catch(e){done();}}
+    if(lang()==='en'||!FILE[l]||HAS[l]!==true){tts();return;}
     audio=new Audio(FILE[l]);audio.onended=done;audio.onerror=function(){audio=null;tts();};
     var p=audio.play();if(p&&p.catch)p.catch(function(){if(audio){audio=null;tts();}});}
-  function levelOf(el){return /big-red/.test(el.className)?'red':/big-amber/.test(el.className)?'amber':'green';}
+  function levelOf(el){var tx=(el.querySelector('.big-text')||el).textContent||'';if(/ยังไม่พร้อม|Not ready/.test(tx))return 'wait';return /big-red/.test(el.className)?'red':/big-amber/.test(el.className)?'amber':'green';}
   function sync(){var st=document.querySelector('.screen.villager .big-status');var box=document.getElementById('vx');
     if(!st){if(box)box.remove();return;}
     var l=levelOf(st);
     if(!box||box.previousElementSibling!==st){if(box)box.remove();box=document.createElement('div');box.id='vx';st.insertAdjacentElement('afterend',box);box.dataset.l='';}
-    if(box.dataset.l!==l){box.dataset.l=l;box.innerHTML=build(l);box.querySelector('.vx-say').addEventListener('click',function(){say(box.dataset.l,this);});}}
-  var t=null;new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=null;sync();},60);}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+    var key=l+':'+lang();if(box.dataset.l!==key){box.dataset.l=key;box.innerHTML=build(l);box.querySelector('.vx-say').addEventListener('click',function(){say(box.dataset.l.split(':')[0],this);});}}
+  var t=null;new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=null;sync();},60);}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','lang']});
   document.addEventListener('DOMContentLoaded',sync);
 })();
 </script>
